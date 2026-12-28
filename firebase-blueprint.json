@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Stores a student's course syllabus completion, display name, and focus study minutes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name shown in the workspace.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "completedTopics": {
+          "type": "array",
+          "description": "Bounded list of completed syllabus topic identifiers."
+        },
+        "focusMinutesToday": {
+          "type": "number",
+          "description": "Pomodoro focus minutes logged on lastFocusDate."
+        },
+        "totalFocusMinutes": {
+          "type": "number",
+          "description": "Cumulative Pomodoro focus minutes across all sessions."
+        },
+        "lastFocusDate": {
+          "type": "string",
+          "description": "UTC/local date string YYYY-MM-DD for daily focus count.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "completedTopics",
+        "focusMinutesToday",
+        "totalFocusMinutes",
+        "lastFocusDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "A custom milestone or task created by the student for any course unit.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "general"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "unitId",
+        "dueDate",
+        "priority",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "A student flashcard or persisted review state for a built-in flashcard.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "front": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "back": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "general"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["learning", "review", "mastered"]
+        },
+        "reviews": {
+          "type": "number"
+        },
+        "sourceNoteTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isBuiltInOverride": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "front",
+        "back",
+        "unitId",
+        "status",
+        "reviews",
+        "sourceNoteTitle",
+        "isBuiltInOverride",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Uploaded or written study notes stored as searchable text for AI Q&A.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "general"]
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["text", "markdown", "pdf", "image", "code"]
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120000
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "unitId",
+        "fileType",
+        "fileName",
+        "content",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message in the student's AI study assistant history.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "contextNoteTitles": {
+          "type": "array",
+          "description": "Bounded list of note titles included as AI context."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "role",
+        "text",
+        "contextNoteTitles",
+        "createdAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Completed practice quiz result recorded by the student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "notes", "all"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "score": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "unitId",
+        "title",
+        "score",
+        "total",
+        "createdAt"
+      ]
+    },
+    "TopicNote": {
+      "title": "TopicNote",
+      "description": "Personal study notes tied to a specific syllabus topic.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "topicId",
+        "note",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Owner-only student profile, syllabus completion state, and focus minutes."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Owner-only custom study tasks and project milestones."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Owner-only flashcards and built-in card review overrides."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Owner-only uploaded or written study notes."
+    },
+    "/users/{userId}/chats/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only AI study assistant conversation messages."
+    },
+    "/users/{userId}/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Owner-only completed quiz scores and history."
+    },
+    "/users/{userId}/topicNotes/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicNote" },
+      "description": "Owner-only per-topic personal notes attached to syllabus items."
+    }
+  }
+}

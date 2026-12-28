@@ -1,0 +1,6 @@
+{
+  "name": "Limitless Stack",
+  "description": "Gojo-inspired dark blue and black study hub for building a VM translator, two-phase Jack compiler, and core OS libraries on the Hack computer — with progress tracking, flashcards, note uploads, AI Q&A, quizzes, and a live VM-to-ASM sandbox.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
